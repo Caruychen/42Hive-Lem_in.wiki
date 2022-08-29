@@ -66,6 +66,8 @@ There are some basic constraints that our program must account for:
 * At each turn, each ant can only be moved once through a link.
 * It goes without saying, that the algorithm must use the best combination of paths according to the number of ants.
 * The algorithm must render within a reasonable time, even in a case with 4000 rooms. 2 or 3 seconds is great, 9 seconds is mediocre, 15 seconds is too much.
+
+## Display format
 * Results must be displayed on the standard output in the following format:
 ```
 nunmber_of_ants
