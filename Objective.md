@@ -58,5 +58,21 @@ Which corrresponds to the following representation:
 ```
 
 ## Problem constraints
+There are some basic constraints that our program must account for:
+* To be the first to arrive, the ants need to take the shortest path.
+* All the ants begin from room **##start**, with the goal of bringing them to room **##end** in as few turns as possible.
+  * Each room has capacity of only **1** ant.
+* Ants must avoid traffic jams, as well as avoid walking over their fellow ants.
+* At each turn, each ant can only be moved once through a link.
+* Results must be displeyed on the standard output in the following format:
+```
+nunmber_of_ants
+the_rooms
+the_links
 
+Lx-y Lz-w Lr-o
+```
+**x**, **z**, **r** represent the ants' numbers (going from 1 to number_of_ants) and **y**, **w**, **o** represent the rooms' names.
 
+* It goes without saying, that the algorithm must use the best combination of paths according to the number of ants.
+* The algorithm must render within a reasonable time, even in a case with 4000 rooms. 2 or 3 seconds is great, 9 seconds is mediocre, 15 seconds is too much.
