@@ -64,7 +64,9 @@ There are some basic constraints that our program must account for:
   * Each room has capacity of only **1** ant.
 * Ants must avoid traffic jams, as well as avoid walking over their fellow ants.
 * At each turn, each ant can only be moved once through a link.
-* Results must be displeyed on the standard output in the following format:
+* It goes without saying, that the algorithm must use the best combination of paths according to the number of ants.
+* The algorithm must render within a reasonable time, even in a case with 4000 rooms. 2 or 3 seconds is great, 9 seconds is mediocre, 15 seconds is too much.
+* Results must be displayed on the standard output in the following format:
 ```
 nunmber_of_ants
 the_rooms
@@ -74,5 +76,36 @@ Lx-y Lz-w Lr-o
 ```
 **x**, **z**, **r** represent the ants' numbers (going from 1 to number_of_ants) and **y**, **w**, **o** represent the rooms' names.
 
-* It goes without saying, that the algorithm must use the best combination of paths according to the number of ants.
-* The algorithm must render within a reasonable time, even in a case with 4000 rooms. 2 or 3 seconds is great, 9 seconds is mediocre, 15 seconds is too much.
+Consider the example map below:
+```
+    [0]
+   /   \
+[1]     [2]
+ |       |
+ |      [3]
+  \    /
+    [4]
+```
+
+The resulting output would be as follows:
+```
+$ ./lem-in < maps/basic/subject2-1.map
+5
+1 0 2
+##start
+0 2 0
+##end
+4 2 6
+2 4 2
+3 4 4
+0-1
+0-2
+2-3
+3-4
+4-1
+
+L1-1 L2-2
+L1-4 L2-3 L3-1 L4-2
+L2-4 L3-4 L4-3 L5-1
+L4-4 L5-4
+```
