@@ -1,6 +1,6 @@
 Given **N** number of ants, and data describing the **rooms** and **links** in an ant farm, our program must find the quickest way to get **N** ants across the farm.
 
-The quickest way means the solution that takes the least number of turns. A turn is defined as a step from one room to the next.
+The **quickest way** means the solution that takes the **least number of turns**. A turn is defined as a step from one room to the next.
 
 ## Data inputs
 The program receives the following data describing the ant farm from the standard output:
