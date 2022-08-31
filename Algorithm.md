@@ -44,21 +44,23 @@ A **flow** (f) is an assignment of weights to edges so that:
 ![Network with 3 flow](https://github.com/Caruychen/image_media/blob/main/lem-in/Lem-in%20diagrams-3.jpg)
 
 ### Towards an algorithm
-
 **Greedy Algorithm**
 * Start with flow = 0 for each **edge**
 * Find a path **P** from **##start** to **##end** where each edge has 0 flow (f(e) == 0)
 * Augment flow along path **P**
 * Repeat until you get stuck
 
-The above greedy algorithm is the basis for the later **Edmonds-Karp algorithm** (a BFS variand of **Ford-Fulkerson method**). And is able to achieve the result seen in the diagrams above.
-
 **Why the greedy algorithm fails?**
-Once the greedy algorithm increases flow on an edge, it never descreases it.
 
-Consider the network below:
+Once the greedy algorithm increases flow on an edge, it never descreases it. Consider the network below:
+* The unique max flow should have two paths:
+    * Start -> B -> A -> D -> End
+		* Start -> C -> F -> E -> End
+* The greedy algorithm may choose:
+    * Start -> B -> E -> End
 ![subject3 network with 1 flow](https://github.com/Caruychen/image_media/blob/main/lem-in/Lem-in%20diagrams-4.jpg)
 
+The above greedy algorithm is the basis for the later **Edmonds-Karp algorithm** (a BFS variand of **Ford-Fulkerson method**). And is able to achieve the result seen in the diagrams above.
 ## Edmonds-Karp algorithm
 While there exists an augmenting path
   Add flow to augmenting path
