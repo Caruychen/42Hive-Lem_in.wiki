@@ -8,6 +8,7 @@ The ant farm traversal problem boils down to the following sub-problems:
 
 In the following sections, we will gradually build on our solution with the following topics:
 * Maximum flow problem
+* Towards an algorithm
 * Edmonds-Karp algorithm
 * Modifications to Edmond-Karp
 * Data structure
@@ -45,17 +46,17 @@ A **flow** (f) is an assignment of weights to edges so that:
 3. A Network with maximum net flow to **##end**: (flow = 3)
 ![Network with 3 flow](https://github.com/Caruychen/image_media/blob/main/lem-in/Lem-in%20diagrams-3.jpg)
 
-### Towards an algorithm
-**Greedy Algorithm**
+## Towards an algorithm
+### Greedy Algorithm
 * Start with flow = 0 for each **edge**
 * While (there exists an augmenting path)
     * Find a path **P** from **##start** to **##end** where each edge has 0 flow (f(e) == 0)
 	* Accumulate flow value in network
     * **Augment** flow along path **P**
 
-The greedy algorithm will be able to achieve the resulting max flow in the diagram above.
+The greedy algorithm will be able to achieve the resulting max flow in the diagram above, and returns a flow value.
 
-**Why the greedy algorithm fails?**
+### Why the greedy algorithm fails?
 
 Once the greedy algorithm increases flow on an edge, it never descreases it. Consider the network below:
 * The unique max flow should have two paths:
@@ -68,7 +69,8 @@ Once the greedy algorithm increases flow on an edge, it never descreases it. Con
 
 >Bottom line: Algorithm needs to be able to "backtrack"
 
-**Reverse mechanism**
+### Reverse mechanism
+
 We need a mechanism to "reverse" the edge, by creating an implicit **residual capacity**
 
 ![residual flow diagram](https://github.com/Caruychen/image_media/blob/main/lem-in/Lem-in%20diagrams-5.jpg)
@@ -79,7 +81,8 @@ We assume a "reverse edge" wherein the residual capacity for this edge is the in
 * When flow == 1
     * there is only residual capacity in the direction opposite to flow
 
-The [**Ford-Fulkerson**](https://en.wikipedia.org/wiki/Ford–Fulkerson_algorithm) augmenting path algorithm incorporates this kind of mechanism:
+### Ford-Fulkerson method
+The [**Ford-Fulkerson**](https://en.wikipedia.org/wiki/Ford–Fulkerson_algorithm) augmenting path algorithm incorporates this kind of reverse mechanism:
 * Start with flow = 0 for each **edge**
 * While (there exists an augmenting path)
     * Find a path **P** in the **residual network**
@@ -96,21 +99,23 @@ A key property of the **Augment** function is that it will reverse the **flow** 
 ## Edmonds-Karp algorithm
 The [Edmonds-Karp algorithm](https://en.wikipedia.org/wiki/Edmonds–Karp_algorithm) is identical to the Ford-Fulkerson algorithm, except that it defines the search order when finding the augmenting path. We implement a [Breadth-first search](https://en.wikipedia.org/wiki/Breadth-first_search) which finds the shortest path that has available residual capacity.
 
-So the general algorithm below is the same as before.
+So the algorithm below is the same as before.
 * Start with flow = 0 for each **edge**
 * While (there exists an augmenting path)
     * Find a path **P** in the **residual network**
     * Accumulate flow value in network
     * **Augment** flow along path **P**
 
-However, the algorithm to answer the question **there exists an augmenting path** uses a Breadth First Search alogorithm.
-
 ### Arriving at the final algorithm
-The above Edmonds-Karp solves the Maximum flow problem, and finds the **shortest paths**. However, we are in search of a **flow state** in the Network, and the resulting **path-set** wherein the number of steps for ants to traverse the network is minimised.
+The last thing that needs to be done, is to extract the paths from the network during each augmentation, and choose the optimal flow-state for **N** ants.
 
-We derive modifications to the algorithm to achieve the following:
-* Find the optimum **flow** in the Network for a given **N** number of ants to traverse in the fewest steps possible.
-* Derive the flow-network into a pathset, and find the optimal distribution of ants across the pathset for traversal.
+The current Edmonds-Karp still returns just the maximum flow value of the network. We are in search of an:
+* Optimal multiple shortest paths for **N** ants through a network.
+
+This may not be the maximum flow value paths. The best result may be fewer paths than the maximum flow value, but it takes the least steps for the given ants to traverse. So our algorithm needs to do the following:
+* Derive the optimal **path set** that takes the fewest steps for **N** ants to traverse.
+* Find the **flow state** of the network that yields the above **path set**
+* Allocate ants across the optimal path set that achieves the minimum steps.
 
 ## Modifications to Edmonds-Karp
 * Start with flow = 0 for each **edge**
