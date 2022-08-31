@@ -37,9 +37,12 @@ A **flow** (f) is an assignment of weights to edges so that:
 
 1. A Network with 0 flow value:
 ![Network with 0 flow](https://github.com/Caruychen/image_media/blob/main/lem-in/Lem-in%20diagrams.jpg)
-2. A Network with partial flow:
 
-3. A Network with maximum net flow to **##end**:
+2. A Network with partial flow: (flow = 1)
+![Network with 1 flow](https://github.com/Caruychen/image_media/blob/main/lem-in/Lem-in%20diagrams-2.jpg)
+
+3. A Network with maximum net flow to **##end**: (flow = 3)
+![Network with 3 flow](https://github.com/Caruychen/image_media/blob/main/lem-in/Lem-in%20diagrams-3.jpg)
 
 ## Edmonds-Karp algorithm
 While there exists an augmenting path
