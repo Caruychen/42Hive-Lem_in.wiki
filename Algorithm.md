@@ -61,9 +61,24 @@ Once the greedy algorithm increases flow on an edge, it never descreases it. Con
 		* The greedy algorithm will get stuck after the first path
 ![subject3 network with 1 flow](https://github.com/Caruychen/image_media/blob/main/lem-in/Lem-in%20diagrams-4.jpg)
 
-Bottom line: Algorithm needs to be able to "backtrack"
+>Bottom line: Algorithm needs to be able to "backtrack"
 
-The above greedy algorithm is the basis for the later **Edmonds-Karp algorithm** (a BFS variand of **Ford-Fulkerson method**). And is able to achieve the result seen in the diagrams above.
+We need a mechanism to "reverse" the edge, by creating an implicity **residual capacity**
+![residual flow diagram](https://github.com/Caruychen/image_media/blob/main/lem-in/Lem-in%20diagrams-5.jpg)
+
+The **Ford-Fulkerson** augmenting path algorithm incorporates this kind of mechanism:
+* Start with flow = 0 for each **edge**
+* Find a path **P** in the **residual network**
+* **Augment** flow along path **P**
+* Repeat until you get stuck
+
+A key property of the **Augment** function is that it will reverse the **flow** f(e), should the edge already contain a flow.
+* If f(e) == 0
+    * Set f(e) = 1
+    * Set edge_to direction to augmented "to" direction
+* If f(e) == 1
+    * Set f(e) = 0
+
 ## Edmonds-Karp algorithm
 While there exists an augmenting path
   Add flow to augmenting path
