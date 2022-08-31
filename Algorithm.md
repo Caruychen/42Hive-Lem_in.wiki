@@ -15,7 +15,7 @@ In the following sections, we will gradually build on our solution with the foll
 ## Maximum flow problem
 We begin by considering the [Maximium flow problem](https://en.wikipedia.org/wiki/Maximum_flow_problem): _finding the set of paths through a "transportation" network that maximises flow-through_. 
 
-In our ant farm problem, we have a network connecting a **##start** room and an **##end** room. The network is composed of interconnected **rooms** and **links** (connecting any two rooms). Each **room** of the network has a capacity of **one** ant. Assuming a steady state condition, find the maximum flow from **##start** to **##end** up to **N** number of ants.
+In our ant farm problem, we have a network connecting a **##start** room and an **##end** room. The network is composed of interconnected **rooms** and **links** (a.k.a, edge. connecting any two rooms). Each **room** of the network has a capacity of **one** ant. Assuming a steady state condition, find the maximum flow from **##start** to **##end** up to **N** number of ants.
 
 However, solving the max-flow problem is not sufficient for deriving the optimal ant-farm traversal problem. The max-flow problem yields a network with augmented **flows**, and a maximum **value of flow**. This does not guarantee paths with minimum steps for **N** ants to traverse the network. The following questions are not addressed by the Max flow problem:
 * How is each path the shortest possible path?
@@ -42,6 +42,16 @@ A **flow** (f) is an assignment of weights to edges so that:
 
 3. A Network with maximum net flow to **##end**: (flow = 3)
 ![Network with 3 flow](https://github.com/Caruychen/image_media/blob/main/lem-in/Lem-in%20diagrams-3.jpg)
+
+### Towards an algorithm
+
+**Greedy Algorithm**
+* Start with flow = 0 for each **edge**
+* Find a path **P** from **##start** to **##end** where each edge has 0 flow (f(e) == 0)
+* Augment flow along path **P**
+* Repeat until you get stuck
+
+The above greedy algorithm is the basis for the later **Edmonds-Karp algorithm** (a BFS variand of **Ford-Fulkerson method**).
 
 ## Edmonds-Karp algorithm
 While there exists an augmenting path
