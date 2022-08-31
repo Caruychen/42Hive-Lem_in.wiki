@@ -57,10 +57,10 @@ The greedy algorithm will be able to achieve the resulting max flow in the diagr
 Once the greedy algorithm increases flow on an edge, it never descreases it. Consider the network below:
 * The unique max flow should have two paths:
     * Start -> B -> A -> D -> End
-		* Start -> C -> F -> E -> End
+	* Start -> C -> F -> E -> End
 * The greedy algorithm may choose:
     * Start -> B -> E -> End
-		* The greedy algorithm will get stuck after the first path
+	* The greedy algorithm will get stuck after the first path
 ![subject3 network with 1 flow](https://github.com/Caruychen/image_media/blob/main/lem-in/Lem-in%20diagrams-4.jpg)
 
 >Bottom line: Algorithm needs to be able to "backtrack"
