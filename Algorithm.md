@@ -17,10 +17,14 @@ We begin by considering the [Maximium flow problem](https://en.wikipedia.org/wik
 
 In our ant farm problem, we have a network connecting a **##start** room and an **##end** room. The network is composed of interconnected **rooms** and **links** (connecting any two rooms). Each **room** of the network has a capacity of **one** ant. Assuming a steady state condition, find the maximum flow from **##start** to **##end** up to **N** number of ants.
 
-However, solving the max-flow problem is not sufficient for deriving the optimal ant-farm traversal problem. The max-flow problem yields a network with augmented **flows**, and a maximum **value of flow**. The **flows** that achieve maximum **value of flow** however, do not guarantee paths with minimum steps for **N** ants to traverse the network.
+However, solving the max-flow problem is not sufficient for deriving the optimal ant-farm traversal problem. The max-flow problem yields a network with augmented **flows**, and a maximum **value of flow**. This does not guarantee paths with minimum steps for **N** ants to traverse the network. The following questions are not addressed by the Max flow problem:
+* How is each path the shortest possible path?
+* What flow state in the network gives a path-set with the shortest paths?
+* How to find the shortest path-set that results in the minimum number of steps for **N** ants to traverse the network?
 
 >We will focus on how we find the minimum steps in the [Modifications](##modifications-to-edmonds-karp) section. For now, the Maximum flow problem is useful for understanding the basis of our algorithm.
 
+### Problem description
 To satisfy the Max flow problem, assign **flow** to edges so as to:
 * Equalize inflow and outflow at every room.
 * Maximise flow sent from **##start** to **##end**
