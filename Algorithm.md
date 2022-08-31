@@ -68,7 +68,7 @@ Once the greedy algorithm increases flow on an edge, it never descreases it. Con
 We need a mechanism to "reverse" the edge, by creating an implicity **residual capacity**
 ![residual flow diagram](https://github.com/Caruychen/image_media/blob/main/lem-in/Lem-in%20diagrams-5.jpg)
 
-The **Ford-Fulkerson** augmenting path algorithm incorporates this kind of mechanism:
+The [**Ford-Fulkerson**](https://en.wikipedia.org/wiki/Ford–Fulkerson_algorithm) augmenting path algorithm incorporates this kind of mechanism:
 * Start with flow = 0 for each **edge**
 * Find a path **P** in the **residual network**
 * **Augment** flow along path **P**
@@ -82,6 +82,7 @@ A key property of the **Augment** function is that it will reverse the **flow** 
     * Set f(e) = 0
 
 ## Edmonds-Karp algorithm
+The [Edmonds-Karp algorithm](https://en.wikipedia.org/wiki/Edmonds–Karp_algorithm) 
 While there exists an augmenting path
   Add flow to augmenting path
   Derive new path set
