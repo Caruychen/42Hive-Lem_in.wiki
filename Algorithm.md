@@ -4,7 +4,7 @@ The ant farm traversal problem boils down to the following sub-problems:
     * Optimal shortest paths set for **N** number of ants
 * Step minimisation for **N** ants to traverse across **P** paths set.
 
-We want to find, for **N** number of ants, the optimal set of paths through a network that results in the fewest steps for all ants to traverse.
+>In short: for **N** number of ants, and a given network, find the optimal set of paths through the network that results in the fewest steps for all ants to traverse. Then allocate ants to paths to achieve the minimum steps.
 
 In the following sections, we will gradually build on our solution with the following topics:
 * Maximum flow problem
