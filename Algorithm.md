@@ -1,8 +1,8 @@
-We begin by considering the [Maximium flow problem](https://en.wikipedia.org/wiki/Maximum_flow_problem): finding the set of paths through a "transportation" network that maximises flow-through. However, solving the max-flow problem is not sufficient for deriving the optimal ant-farm traversal problem. The max-flow problem yields a network with augmented **flows**, and a maximum **value of flow**.
-
 Solving the complete ant-farm traversal problem involves the following sub-problems:
+* Network maximum flow problem, up to **N** number of ants.
 * Deciding the optimal flow state of the network
-  * Given **N** number of ants, what is the optimal set of paths (path-set) through the network that minimises the number of steps for all ants to traverse the network?
+  * Given **N** number of ants, what is the optimal set of shortest paths (path-set) through the network that minimises the number of steps for all ants to traverse the network?
+	* How to make sure each derived path of the path-set is the shortest possible path?
 * How to distribute ants across the optimal pathset to achieve the minimum traversal steps?
 
 In the following sections, we will gradually build on our solution with the following topics:
@@ -13,6 +13,29 @@ In the following sections, we will gradually build on our solution with the foll
 * Further optimisations
 
 ## Maximum flow problem
+We begin by considering the [Maximium flow problem](https://en.wikipedia.org/wiki/Maximum_flow_problem): _finding the set of paths through a "transportation" network that maximises flow-through_. 
+
+In our ant farm problem, we have a network connecting a **##start** room and an **##end** room. The network is composed of interconnected **rooms** and **links** (connecting any two rooms). Each **room** of the network has a capacity of **one** ant. Assuming a steady state condition, find the maximum flow from **##start** to **##end** up to **N** number of ants.
+
+However, solving the max-flow problem is not sufficient for deriving the optimal ant-farm traversal problem. The max-flow problem yields a network with augmented **flows**, and a maximum **value of flow**. The **flows** that achieve maximum **value of flow** however, do not guarantee paths with minimum steps for **N** ants to traverse the network.
+
+>We will focus on how we find the minimum steps in the [Modifications](##modifications-to-edmonds-karp) section. For now, the Maximum flow problem is useful for understanding the basis of our algorithm.
+
+To satisfy the Max flow problem, assign **flow** to edges so as to:
+* Equalize inflow and outflow at every room.
+* Maximise flow sent from **##start** to **##end**
+
+>The below problem description is a special case specific to Lem-in, where **capacity** is strictly equal to **1**
+
+A **flow** (f) is an assignment of weights to edges so that:
+* Capacity: 0 &#x2264; f(e) &#x2264; 1
+* Flow conservation: flow leaving **room** = flow entering **room** (except for **##start** and **##end**).
+
+1. A Network with 0 flow value:
+
+2. A Network with partial flow:
+
+3. A Network with maximum net flow to **##end**:
 
 ## Edmonds-Karp algorithm
 While there exists an augmenting path
