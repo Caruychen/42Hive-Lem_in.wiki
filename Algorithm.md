@@ -36,7 +36,7 @@ A **flow** (f) is an assignment of weights to edges so that:
 * Flow conservation: flow leaving **room** = flow entering **room** (except for **##start** and **##end**).
 
 1. A Network with 0 flow value:
-
+![Network with 0 flow](https://github.com/Caruychen/image_media/blob/main/lem-in/Lem-in%20diagrams.jpg)
 2. A Network with partial flow:
 
 3. A Network with maximum net flow to **##end**:
