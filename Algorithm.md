@@ -58,7 +58,10 @@ Once the greedy algorithm increases flow on an edge, it never descreases it. Con
 		* Start -> C -> F -> E -> End
 * The greedy algorithm may choose:
     * Start -> B -> E -> End
+		* The greedy algorithm will get stuck after the first path
 ![subject3 network with 1 flow](https://github.com/Caruychen/image_media/blob/main/lem-in/Lem-in%20diagrams-4.jpg)
+
+Bottom line: Algorithm needs to be able to "backtrack"
 
 The above greedy algorithm is the basis for the later **Edmonds-Karp algorithm** (a BFS variand of **Ford-Fulkerson method**). And is able to achieve the result seen in the diagrams above.
 ## Edmonds-Karp algorithm
