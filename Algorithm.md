@@ -2,7 +2,7 @@ Solving the complete ant-farm traversal problem involves the following sub-probl
 * Network maximum flow problem, up to **N** number of ants.
 * Deciding the optimal flow state of the network
   * Given **N** number of ants, what is the optimal set of shortest paths (path-set) through the network that minimises the number of steps for all ants to traverse the network?
-  * How to make sure each derived path of the path-set is the shortest possible path?
+  * How to derive a path-set composed of the shortest possible paths?
 * How to distribute ants across the optimal pathset to achieve the minimum traversal steps?
 
 In the following sections, we will gradually build on our solution with the following topics:
