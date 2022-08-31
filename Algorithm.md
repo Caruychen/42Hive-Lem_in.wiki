@@ -21,7 +21,7 @@ However, solving the max-flow problem is not sufficient for deriving the optimal
 * How is each path the shortest possible path?
 * What flow state in the network gives a shortest path-set with the minimum number of steps for **N** ants to to traverse?
 
->We will focus on how we find the minimum steps in the [Modifications](##modifications-to-edmonds-karp) section. For now, the Maximum flow problem is useful for understanding the basis of our algorithm.
+>We will focus on how we find the minimum steps in the [Modifications](#modifications-to-edmonds-karp) section. For now, the Maximum flow problem is useful for understanding the basis of our algorithm.
 
 ### Problem description
 To satisfy the Max flow problem, assign **flow** to edges so as to:
