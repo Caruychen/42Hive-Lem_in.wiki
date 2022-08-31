@@ -50,7 +50,7 @@ A **flow** (f) is an assignment of weights to edges so that:
 * Start with flow = 0 for each **edge**
 * While (there exists an augmenting path)
     * Find a path **P** from **##start** to **##end** where each edge has 0 flow (f(e) == 0)
-		* Accumulate flow value in network
+	* Accumulate flow value in network
     * **Augment** flow along path **P**
 
 The greedy algorithm will be able to achieve the resulting max flow in the diagram above.
@@ -68,8 +68,16 @@ Once the greedy algorithm increases flow on an edge, it never descreases it. Con
 
 >Bottom line: Algorithm needs to be able to "backtrack"
 
-We need a mechanism to "reverse" the edge, by creating an implicity **residual capacity**
+**Reverse mechanism**
+We need a mechanism to "reverse" the edge, by creating an implicit **residual capacity**
+
 ![residual flow diagram](https://github.com/Caruychen/image_media/blob/main/lem-in/Lem-in%20diagrams-5.jpg)
+
+We assume a "reverse edge" wherein the residual capacity for this edge is the inverse of the original edge.
+* When flow == 0
+    * residual capacity in both directions equal 1
+* When flow == 1
+    * there is only residual capacity in the direction opposite to flow
 
 The [**Ford-Fulkerson**](https://en.wikipedia.org/wiki/Ford–Fulkerson_algorithm) augmenting path algorithm incorporates this kind of mechanism:
 * Start with flow = 0 for each **edge**
