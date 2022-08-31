@@ -109,20 +109,23 @@ So the algorithm below is the same as before.
 ### Arriving at the final algorithm
 The last thing that needs to be done, is to extract the paths from the network during each augmentation, and choose the optimal flow-state for **N** ants.
 
-The current Edmonds-Karp still returns just the maximum flow value of the network. We are in search of an:
+The current Edmonds-Karp still returns just the maximum flow value of the network. We are in search of:
 * Optimal multiple shortest paths for **N** ants through a network.
 
-This may not be the maximum flow value paths. The best result may be fewer paths than the maximum flow value, but it takes the least steps for the given ants to traverse. So our algorithm needs to do the following:
+The best result may be fewer paths than the maximum flow value, but it takes the least steps for the given ants to traverse. So our algorithm needs to do the following:
 * Derive the optimal **path set** that takes the fewest steps for **N** ants to traverse.
 * Find the **flow state** of the network that yields the above **path set**
 * Allocate ants across the optimal path set that achieves the minimum steps.
 
 ## Modifications to Edmonds-Karp
+Here is the final modified version of the Edmonds-Karp algorithm
+
 * Start with flow = 0 for each **edge**
 * While (there exists an augmenting path)
     * Find a path **P** in the **residual network**
     * **Augment** flow along path **P**
 	* Derive a **pathset** from flow Network
+    * Keep the best **pathset** seen so far
 * Assign ants to path set
 
 ## Data Structure
