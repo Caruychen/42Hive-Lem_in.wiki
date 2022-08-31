@@ -50,6 +50,8 @@ A **flow** (f) is an assignment of weights to edges so that:
 * Augment flow along path **P**
 * Repeat until you get stuck
 
+The greedy algorithm will be able to achieve the resulting max flow in the diagram above.
+
 **Why the greedy algorithm fails?**
 
 Once the greedy algorithm increases flow on an edge, it never descreases it. Consider the network below:
