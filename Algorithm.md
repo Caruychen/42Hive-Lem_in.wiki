@@ -47,11 +47,13 @@ A **flow** (f) is an assignment of weights to edges so that:
 
 ## Towards an algorithm
 ### Greedy Algorithm
+---
 * Start with flow = 0 for each **edge**
 * While (there exists an augmenting path)
-    * Find a path **P** from **##start** to **##end** where each edge has 0 flow (f(e) == 0)
-	* Accumulate flow value in network
-    * **Augment** flow along path **P**
+  * Find a path **P** from **##start** to **##end** where each edge has 0 flow (f(e) == 0)
+  * Accumulate flow value in network
+  * **Augment** flow along path **P**
+---
 
 The greedy algorithm will be able to achieve the resulting max flow in the diagram above, and returns a flow value.
 
@@ -82,11 +84,13 @@ We assume a "reverse edge" wherein the residual capacity for this edge is the in
 
 ### Ford-Fulkerson method
 The [**Ford-Fulkerson**](https://en.wikipedia.org/wiki/Ford–Fulkerson_algorithm) augmenting path algorithm incorporates this kind of reverse mechanism:
+---
 * Start with flow = 0 for each **edge**
 * While (there exists an augmenting path)
     * Find a path **P** in the **residual network**
     * Accumulate flow value in network
     * **Augment** flow along path **P**
+---
 
 A key property of the **Augment** function is that it will reverse the **flow** f(e), should the edge already contain a flow.
 * If f(e) == 0
@@ -98,14 +102,7 @@ A key property of the **Augment** function is that it will reverse the **flow** 
 ## Edmonds-Karp algorithm
 The [Edmonds-Karp algorithm](https://en.wikipedia.org/wiki/Edmonds–Karp_algorithm) is identical to the Ford-Fulkerson algorithm, except that it defines the search order when finding the augmenting path. We implement a [Breadth-first search](https://en.wikipedia.org/wiki/Breadth-first_search) which finds the shortest path that has available residual capacity.
 
-So the algorithm below is the same as before.
-* Start with flow = 0 for each **edge**
-* While (there exists an augmenting path)
-    * Find a path **P** in the **residual network**
-    * Accumulate flow value in network
-    * **Augment** flow along path **P**
-
-A unique property of this algorithhm, is that the length of the shortest augmenting path increases monotonically.
+A unique property of the Edmonds-Karp algorithhm, is that the length of the shortest augmenting path increases monotonically. We can take advantage of how it uses BFS to extract the set of shortest paths.
 
 ### Arriving at the final algorithm
 The last thing that needs to be done, is to extract the paths from the network during each augmentation, and choose the optimal flow-state for **N** ants.
@@ -120,7 +117,7 @@ The best result may be fewer paths than the maximum flow value, but it takes the
 
 ## Modifications to Edmonds-Karp
 Here is the final modified version of the Edmonds-Karp algorithm
-
+---
 * Start with flow = 0 for each **edge**
 * While (there exists an augmenting path)
     * Find a path **P** in the **residual network**
@@ -128,7 +125,7 @@ Here is the final modified version of the Edmonds-Karp algorithm
 	* Derive a **pathset** from flow Network
     * Keep the best **pathset** seen so far
 * Assign ants to path set
-
+---
 In this modified function, there are two Breadth First Search calls in a single iteration:
 1. Find a path **P** i the **residual network**
 2. Derive a **pathset** from flow network
