@@ -157,4 +157,6 @@ The **flow edge** represents the link/tunnel between nodes (i.e. rooms). Since t
 
 ![t_flow_edge](https://github.com/Caruychen/image_media/blob/main/lem-in/t_flow_edge.jpg)
 
+![t_flow_node](https://github.com/Caruychen/image_media/blob/main/lem-in/t_flow_node.jpg)
+![t_flow_network](https://github.com/Caruychen/image_media/blob/main/lem-in/t_flow_network.jpg)
 ## Further optimisations
