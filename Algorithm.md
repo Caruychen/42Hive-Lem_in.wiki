@@ -157,6 +157,7 @@ The **flow edge** represents the link/tunnel between nodes (i.e. rooms). Since t
 
 ![t_flow_edge](https://github.com/Caruychen/image_media/blob/main/lem-in/t_flow_edge.jpg)
 
+#### Field description
 The fields **from** and **to** describe the **index** of the respective nodes at both ends. The nodes are part of an indexed array, where each node is an element of the vector in flow_network.
 
 The **flow** field is treated as a binary state. It is crucial to how path augmentation is implemented, as well as in deciding whether there is residual capacity in either direction.
@@ -169,6 +170,7 @@ The **flow** field is treated as a binary state. It is crucial to how path augme
   * There is only residual capacity towards **from**
   * Directionality is embedded into **from** and **to**
 
+#### API
 Below are the API functions exposed for t_flow_edge:
 * `t_flow_edge	*edge_make(const long from, const long to);`
 * `long					edge_other(t_flow_edge *edge, const size_t node);`
@@ -181,6 +183,7 @@ Flow node represents a single room of the ant farm network. Each node is an inde
 
 ![t_flow_node](https://github.com/Caruychen/image_media/blob/main/lem-in/t_flow_node.jpg)
 
+#### Field description
 * **Alias**: holds a string that is the name of the room
 * **edges**: a "bag" or vector of edges, which describe the links between adjacent rooms.
 * **dst_to_start**: distance to start, in which the BFS function accumulates and stores the computed distance to the start node.
@@ -197,6 +200,7 @@ There are a number of optimisations for Lem-in which required some elemends of d
 
 **is_free** and **is_via_augment** is used as part of the edge reversal decision making during the BFS function call.
 
+#### API
 Below are API functions exposed for t_flow_node:
 * `int			node_make(t_flow_node *node, char *alias, int x, int y);`
 * `int			node_push(t_flow_node *node, t_flow_edge *edge);`
@@ -205,4 +209,4 @@ Below are API functions exposed for t_flow_node:
 
 ### Flow network
 ![t_flow_network](https://github.com/Caruychen/image_media/blob/main/lem-in/t_flow_network.jpg)
-## Further optimisations
+
