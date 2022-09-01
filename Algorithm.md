@@ -130,13 +130,13 @@ Here is the final modified version of the Edmonds-Karp algorithm
     * Keep the best **pathset** seen so far
 * Assign ants to path set
 ---
-In this modified function, there are two Breadth First Search calls in a single iteration:
+The Breadth First Search is called twice in each iteration of this function. They occur at the following stages: 
 1. Find a path **P** i the **residual network**
+   1. BFS is called to seek the next shortest augmentable path that has residual capacity to the end node.
 2. Derive a **pathset** from flow network
+   1. After augmentation, the second BFS traverses the flow network to capture a "snapshot" of paths with flow. This returns all paths leading to the end node. A property of the augmentation is that it leaves no overlapping paths, which means each separate path is a unique set of nodes.
 
-In the first call, the Breadth first search seeks the first and shortest path that has residual capacity to the end node.
-
-In the second call, the breadth first search traverses down all paths that have been assigned a flow, and is able to extract all paths leading to the end node. This is possible because the path augmentation ensures there is no overlap between flow paths. So each separate path is a unique set of nodes.
+At this stage, the algorithm solves the mutliple shortest paths problem with deconfliction. The resulting pathset will be optimal for the given **N** number of ants.
 
 ## Data Structure
 The ant farm network is implemented with an [Adjacency list](https://en.wikipedia.org/wiki/Adjacency_list).
