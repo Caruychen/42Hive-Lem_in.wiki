@@ -4,7 +4,7 @@ The ant farm traversal problem boils down to the following sub-problems:
     * Optimal shortest paths set for **N** number of ants
 * Step minimisation for **N** ants to traverse across **P** paths set.
 
->In short: for **N** number of ants, and a given network, find the optimal set of paths through the network that results in the fewest steps for all ants to traverse. Then allocate ants to paths to achieve the minimum steps.
+>For **N** number of ants, and a given network, find the optimal set of paths through the network that results in the fewest steps for all ants to traverse. Then allocate ants to paths to achieve the minimum steps.
 
 In the following sections, we will gradually build on our solution with the following topics:
 * Maximum flow problem
@@ -106,6 +106,8 @@ So the algorithm below is the same as before.
     * Accumulate flow value in network
     * **Augment** flow along path **P**
 
+A unique property of this algorithhm, is that the length of the shortest augmenting path increases monotonically.
+
 ### Arriving at the final algorithm
 The last thing that needs to be done, is to extract the paths from the network during each augmentation, and choose the optimal flow-state for **N** ants.
 
@@ -127,6 +129,14 @@ Here is the final modified version of the Edmonds-Karp algorithm
 	* Derive a **pathset** from flow Network
     * Keep the best **pathset** seen so far
 * Assign ants to path set
+
+In this modified function, there are two Breadth First Search calls in a single iteration:
+1. Find a path **P** i the **residual network**
+2. Derive a **pathset** from flow network
+
+In the first call, the Breadth first search seeks the first and shortest path that has residual capacity to the end node.
+
+In the second call, the breadth first search traverses down all paths that have been assigned a flow, and is able to extract all paths leading to the end node. This is possible because the path augmentation ensures there is no overlap between flow paths. So each separate path is a unique set of nodes.
 
 ## Data Structure
 
