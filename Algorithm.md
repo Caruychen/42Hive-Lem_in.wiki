@@ -83,7 +83,9 @@ We assume a "reverse edge" wherein the residual capacity for this edge is the in
     * there is only residual capacity in the direction opposite to flow
 
 ### Ford-Fulkerson method
+
 The [**Ford-Fulkerson**](https://en.wikipedia.org/wiki/Ford–Fulkerson_algorithm) augmenting path algorithm incorporates this kind of reverse mechanism:
+
 ---
 * Start with flow = 0 for each **edge**
 * While (there exists an augmenting path)
@@ -116,7 +118,9 @@ The best result may be fewer paths than the maximum flow value, but it takes the
 * Allocate ants across the optimal path set that achieves the minimum steps.
 
 ## Modifications to Edmonds-Karp
+
 Here is the final modified version of the Edmonds-Karp algorithm
+
 ---
 * Start with flow = 0 for each **edge**
 * While (there exists an augmenting path)
