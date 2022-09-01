@@ -4,6 +4,9 @@ To build a program that finds the quickest way to send **N** number of ants ants
 
 The **quickest way** means the solution that takes the **least number of turns** for all ants to travel from **##start** to **##end**. A turn is defined as a step from one room to the next.
 
+Shorter version:
+>For **N** number of ants, and a given network, find the optimal set of paths through the network that results in the fewest steps for all ants to traverse. Then allocate ants to paths to achieve the minimum steps.
+
 ## Data inputs
 The program receives the following data describing the ant farm from the standard output:
 * **Number of ants**: Always an integer in the first line.
