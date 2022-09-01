@@ -12,7 +12,6 @@ In the following sections, we will gradually build on our solution with the foll
 * Edmonds-Karp algorithm
 * Modifications to Edmond-Karp
 * Data structure
-* Further optimisations
 
 ## Maximum flow problem
 [Maximium flow problem](https://en.wikipedia.org/wiki/Maximum_flow_problem): _finding the set of paths through a "transportation" network that maximises flow-through_. 
