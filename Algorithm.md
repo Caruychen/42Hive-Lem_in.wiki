@@ -157,6 +157,28 @@ The **flow edge** represents the link/tunnel between nodes (i.e. rooms). Since t
 
 ![t_flow_edge](https://github.com/Caruychen/image_media/blob/main/lem-in/t_flow_edge.jpg)
 
+The fields **from** and **to** describe the **index** of the respective nodes at both ends. The nodes are part of an indexed array, where each node is an element of the vector in flow_network.
+
+The **flow** field is treated as a binary state. It is crucial to how path augmentation is implemented, as well as in deciding whether there is residual capacity in either direction.
+* When FLOW == 0
+  * Bi-Directional
+  * There is residual capacity in both directions
+  * The directionality of **from** and **to** are agnositc
+* When FLOW == 1
+  * Directional
+  * There is only residual capacity towards **from**
+  * Directionality is embedded into **from** and **to**
+
+Below are the API functions exposed for t_flow_edge:
+* `t_flow_edge	*edge_make(const long from, const long to);`
+* `long					edge_other(t_flow_edge *edge, const size_t node);`
+* `int			edge_has_residual_capacity_to(t_flow_edge *edge, const size_t to, t_vec *adj_list);`
+* `int			edge_has_flow_to(t_flow_edge *edge, const size_t to, t_vec *adj_list);`
+* `int			edge_augment_flow_to(t_flow_edge *edge, const size_t to, t_flow_network *network);`
+
+### Flow node
 ![t_flow_node](https://github.com/Caruychen/image_media/blob/main/lem-in/t_flow_node.jpg)
+
+### Flow network
 ![t_flow_network](https://github.com/Caruychen/image_media/blob/main/lem-in/t_flow_network.jpg)
 ## Further optimisations
