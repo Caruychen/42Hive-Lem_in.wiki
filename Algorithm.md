@@ -152,6 +152,8 @@ The data struture is implemented with 3 main elements:
 
 The **Flow network** is the mother data structure, which ties the adjacency list together. We also take some inspiration from Object-Oriented programming, where each of these elements are a distinct struct with their own set of distinct API functions.
 
+---
+
 ### Flow edge
 The **flow edge** represents the link/tunnel between nodes (i.e. rooms). Since the edge capacity is effectively just 1 ant, we are able to combine flow and capacity representation in a single field **flow**. Flow is effectively a binary state.
 
@@ -177,6 +179,8 @@ Below are the API functions exposed for t_flow_edge:
 * `int			edge_has_residual_capacity_to(t_flow_edge *edge, const size_t to, t_vec *adj_list);`
 * `int			edge_has_flow_to(t_flow_edge *edge, const size_t to, t_vec *adj_list);`
 * `int			edge_augment_flow_to(t_flow_edge *edge, const size_t to, t_flow_network *network);`
+
+---
 
 ### Flow node
 Flow node represents a single room of the ant farm network. Each node is an indexed element of the flow_network adjacency list.
@@ -206,6 +210,8 @@ Below are API functions exposed for t_flow_node:
 * `int			node_push(t_flow_node *node, t_flow_edge *edge);`
 * `t_flow_edge	*node_get(t_flow_node *node, size_t index);`
 * `void		node_free(t_flow_node *node);`
+
+---
 
 ### Flow network
 The flow network is an adjacency list, which represents the whole ant nest graph. 
