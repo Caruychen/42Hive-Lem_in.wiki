@@ -177,7 +177,31 @@ Below are the API functions exposed for t_flow_edge:
 * `int			edge_augment_flow_to(t_flow_edge *edge, const size_t to, t_flow_network *network);`
 
 ### Flow node
+Flow node represents a single room of the ant farm network. Each node is an indexed element of the flow_network adjacency list.
+
 ![t_flow_node](https://github.com/Caruychen/image_media/blob/main/lem-in/t_flow_node.jpg)
+
+* **Alias**: holds a string that is the name of the room
+* **edges**: a "bag" or vector of edges, which describe the links between adjacent rooms.
+* **dst_to_start**: distance to start, in which the BFS function accumulates and stores the computed distance to the start node.
+* **dst_to_end**: distance to end, in which the path extraction leaves a memo of how far each node is from the end node.
+* **is_free**: indicates whether the node is part of a chosen path or not.
+  * 0: not free
+  * 1: free
+* **is_via_augment**: used internally during the BFS iteration. Stores whether the node was accessed via another free node, or a non-free node.
+  * 0: accessed via free node
+  * 1: accessed via non-free node
+* **path_id**: If the node is part of a flow path, the ID of the specific path is stored for the node. The ID corresponds to the index of the last node before the end node.
+
+There are a number of optimisations for Lem-in which required some elemends of dynamic programming. The fields **dst_to_start**, **dst_to_end** and **path_id** is primarily used for these optimisations.
+
+**is_free** and **is_via_augment** is used as part of the edge reversal decision making during the BFS function call.
+
+Below are API functions exposed for t_flow_node:
+* `int			node_make(t_flow_node *node, char *alias, int x, int y);`
+* `int			node_push(t_flow_node *node, t_flow_edge *edge);`
+* `t_flow_edge	*node_get(t_flow_node *node, size_t index);`
+* `void		node_free(t_flow_node *node);`
 
 ### Flow network
 ![t_flow_network](https://github.com/Caruychen/image_media/blob/main/lem-in/t_flow_network.jpg)
