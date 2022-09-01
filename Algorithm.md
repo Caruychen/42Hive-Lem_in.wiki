@@ -150,7 +150,7 @@ The data struture is implemented with 3 main elements:
 * Flow node
 * Flow network
 
-The **Flow network** is the mother data structure, which ties the adjacency list together. We also take some inspiration from Object-Oriented programming, where each of these elements are a distinct struct with their own set of distinct API functions. We describe each ofthe elements below:
+The **Flow network** is the mother data structure, which ties the adjacency list together. We also take some inspiration from Object-Oriented programming, where each of these elements are a distinct struct with their own set of distinct API functions.
 
 ### Flow edge
 The **flow edge** represents the link/tunnel between nodes (i.e. rooms). Since the edge capacity is effectively just 1 ant, we are able to combine flow and capacity representation in a single field **flow**. Flow is effectively a binary state.
@@ -208,5 +208,26 @@ Below are API functions exposed for t_flow_node:
 * `void		node_free(t_flow_node *node);`
 
 ### Flow network
+The flow network is an adjacency list, which represents the whole ant nest graph. 
+
 ![t_flow_network](https://github.com/Caruychen/image_media/blob/main/lem-in/t_flow_network.jpg)
 
+#### Field description
+* **adj_list**: The vector holding each of the rooms in the network.
+* **source**: Index of the start room
+* **sink**: Index of the end room
+* **n_ants**: Total number of ants
+* **edge_list**: an auxilliary array of pointers to all edges. This is primarily used for easier memory management by the program.
+
+#### API
+Network graph API:
+* `int			network_init(t_flow_network *network);`
+* `int			network_add_node(t_flow_network *network, char *alias, int x, int y);`
+* `int			network_add_edge(t_flow_network *network, t_flow_edge *edge);`
+* `t_flow_node	*network_get(t_flow_network *network, size_t index)`
+* `void		network_free(t_flow_network *network)`
+
+Network searching and augmentation functions:
+* `int			network_has_augmenting_path(t_flow_network *network, t_bfs_utils *bfs_utils);`
+* `int			network_augment(t_flow_network *network, t_trace trace);`
+* `t_pathset	network_export_pathset(t_flow_network *network, t_bfs_utils *bfs_utils);`
