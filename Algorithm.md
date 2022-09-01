@@ -139,5 +139,22 @@ In the first call, the Breadth first search seeks the first and shortest path th
 In the second call, the breadth first search traverses down all paths that have been assigned a flow, and is able to extract all paths leading to the end node. This is possible because the path augmentation ensures there is no overlap between flow paths. So each separate path is a unique set of nodes.
 
 ## Data Structure
+The ant farm network is implemented with an [Adjacency list](https://en.wikipedia.org/wiki/Adjacency_list).
+
+We chose an adjacency list due to the greater space efficiencies it offerse for more sparce graphs. The space usage of an adjacency list is proportional to the number of edges and vertices in a graph. This is an improvement over an adjacency matrix, which uses space proportional to the square of the number of vertices.
+
+Adjacency lists are also more efficient in the operations performed. The neighbours of each node can be listed in time proprtional to the degree ofthe node. For adjacency matrices however, this takes time proportional tothe number of vertices in the graph, which may be significantly higher than the degree.  The main trade off of using adjacency lists however, is that it is slower to test whether two vertices are adjacent to each other.
+
+The data struture is implemented with 3 main elements:
+* Flow edge
+* Flow node
+* Flow network
+
+The **Flow network** is the mother data structure, which ties the adjacency list together. We also take some inspiration from Object-Oriented programming, where each of these elements are a distinct struct with their own set of distinct API functions. We describe each ofthe elements below:
+
+### Flow edge
+The **flow edge** represents the link/tunnel between nodes (i.e. rooms). Since the edge capacity is effectively just 1 ant, we are able to combine flow and capacity representation in a single field **flow**. Flow is effectively a binary state.
+
+![t_flow_edge](https://github.com/Caruychen/image_media/blob/main/lem-in/t_flow_edge.jpg)
 
 ## Further optimisations
